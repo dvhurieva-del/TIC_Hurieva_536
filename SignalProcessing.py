@@ -134,3 +134,102 @@ plt.savefig('./figures/snr.png', dpi=600)
 plt.close()
 
 print("Готово! Графіки збережені у папці figures")
+
+# =========================
+# ЛАБОРАТОРНА 4 (КВАНТУВАННЯ)
+# =========================
+
+quantized_signals = []
+variances_q = []
+snr_q = []
+
+for M in [4, 16, 64, 256]:
+
+    bits = []
+
+    # КРОК КВАНТУВАННЯ
+    delta = (np.max(signal_original) - np.min(signal_original)) / (M - 1)
+
+    # КВАНТУВАННЯ
+    quantized_signal = delta * np.round(signal_original / delta)
+    quantized_signals.append(quantized_signal)
+
+    # РІВНІ
+    quantize_levels = np.arange(np.min(quantized_signal),
+                                np.max(quantized_signal) + delta,
+                                delta)
+
+    # БІТИ
+    quantize_bit = np.arange(0, M)
+    bits_count = int(np.log2(M))
+    quantize_bit = [format(b, '0' + str(bits_count) + 'b') for b in quantize_bit]
+
+    # ТАБЛИЦЯ
+    quantize_table = np.c_[quantize_levels[:M], quantize_bit[:M]]
+
+    fig, ax = plt.subplots(figsize=(14 / 2.54, M / 2.54))
+    table = ax.table(cellText=quantize_table,
+                     colLabels=['Signal', 'Code'],
+                     loc='center')
+    table.set_fontsize(14)
+    table.scale(1, 2)
+    ax.axis('off')
+
+    plt.savefig(f'./figures/quant_table_M{M}.png', dpi=600)
+    plt.close()
+
+    # КОДУВАННЯ
+    for val in quantized_signal:
+        for i, level in enumerate(quantize_levels[:M]):
+            if np.round(abs(val - level), 0) == 0:
+                bits.append(quantize_bit[i])
+                break
+
+    bits = [int(x) for x in list(''.join(bits))]
+
+    # ГРАФІК БІТІВ
+    fig, ax = plt.subplots(figsize=(21 / 2.54, 14 / 2.54))
+    x_bits = np.arange(len(bits))
+    ax.step(x_bits, bits, linewidth=0.1)
+
+    ax.set_title(f'Bit Signal M={M}')
+    ax.set_xlabel('Index')
+    ax.set_ylabel('Bit')
+
+    plt.savefig(f'./figures/bits_M{M}.png', dpi=600)
+    plt.close()
+
+    # ДИСПЕРСІЯ І SNR
+    error = quantized_signal - signal_original
+
+    var_signal = np.var(signal_original)
+    var_error = np.var(error)
+
+    variances_q.append(var_error)
+    snr_q.append(var_signal / var_error)
+
+# =========================
+# ГРАФІКИ ЗАЛЕЖНОСТЕЙ
+# =========================
+
+M_values = [4, 16, 64, 256]
+
+# ДИСПЕРСІЯ
+plt.figure()
+plt.plot(M_values, variances_q, marker='o')
+plt.title("Variance vs M")
+plt.xlabel("M")
+plt.ylabel("Variance")
+plt.savefig('./figures/variance_quant.png', dpi=600)
+plt.close()
+
+# SNR
+plt.figure()
+plt.plot(M_values, snr_q, marker='o')
+plt.title("SNR vs M")
+plt.xlabel("M")
+plt.ylabel("SNR")
+plt.savefig('./figures/snr_quant.png', dpi=600)
+plt.close()
+
+print("Лабораторна 4 готова ✅")
