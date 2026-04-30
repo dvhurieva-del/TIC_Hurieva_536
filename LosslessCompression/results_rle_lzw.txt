@@ -1,0 +1,177 @@
+RESULTS
+
+
+=== SEQUENCE 1 ===
+Sequence: 0101010101
+Entropy: 0.4322
+Original size (bits): 160
+
+--- RLE ---
+Encoded: 10111011101110111011
+Decoded: 0101010101
+Size (bits): 320
+Compression ratio: -
+Code: 48, Element: 0, Bits: 16
+Code: 49, Element: 1, Bits: 16
+Code: 65536, Element: 01, Bits: 17
+Code: 65538, Element: 010, Bits: 17
+Code: 65537, Element: 10, Bits: 17
+Code: 49, Element: 1, Bits: 16
+
+--- LZW ---
+Encoded (codes): [48, 49, 65536, 65538, 65537, 49]
+Size (bits): 99
+Compression ratio: 1.62
+
+=== SEQUENCE 2 ===
+Sequence: 1110001110
+Entropy: 0.4293
+Original size (bits): 160
+
+--- RLE ---
+Encoded: 31303110
+Decoded: 1110001110
+Size (bits): 128
+Compression ratio: 1.25
+Code: 49, Element: 1, Bits: 16
+Code: 65536, Element: 11, Bits: 17
+Code: 48, Element: 0, Bits: 16
+Code: 65538, Element: 00, Bits: 17
+Code: 65536, Element: 11, Bits: 17
+Code: 49, Element: 1, Bits: 16
+Code: 48, Element: 0, Bits: 16
+
+--- LZW ---
+Encoded (codes): [49, 65536, 48, 65538, 65536, 49, 48]
+Size (bits): 115
+Compression ratio: 1.39
+
+=== SEQUENCE 3 ===
+Sequence: ababababab
+Entropy: 0.4322
+Original size (bits): 160
+
+--- RLE ---
+Encoded: 1a1b1a1b1a1b1a1b1a1b
+Decoded: ababababab
+Size (bits): 320
+Compression ratio: -
+Code: 97, Element: a, Bits: 16
+Code: 98, Element: b, Bits: 16
+Code: 65536, Element: ab, Bits: 17
+Code: 65538, Element: aba, Bits: 17
+Code: 65537, Element: ba, Bits: 17
+Code: 98, Element: b, Bits: 16
+
+--- LZW ---
+Encoded (codes): [97, 98, 65536, 65538, 65537, 98]
+Size (bits): 99
+Compression ratio: 1.62
+
+=== SEQUENCE 4 ===
+Sequence: aaaaabbbbb
+Entropy: 0.4322
+Original size (bits): 160
+
+--- RLE ---
+Encoded: 5a5b
+Decoded: aaaaabbbbb
+Size (bits): 64
+Compression ratio: 2.5
+Code: 97, Element: a, Bits: 16
+Code: 65536, Element: aa, Bits: 17
+Code: 65536, Element: aa, Bits: 17
+Code: 98, Element: b, Bits: 16
+Code: 65539, Element: bb, Bits: 17
+Code: 65539, Element: bb, Bits: 17
+
+--- LZW ---
+Encoded (codes): [97, 65536, 65536, 98, 65539, 65539]
+Size (bits): 100
+Compression ratio: 1.6
+
+=== SEQUENCE 5 ===
+Sequence: xyzxyzxyz
+Entropy: 0.4553
+Original size (bits): 144
+
+--- RLE ---
+Encoded: 1x1y1z1x1y1z1x1y1z
+Decoded: xyzxyzxyz
+Size (bits): 288
+Compression ratio: -
+Code: 120, Element: x, Bits: 16
+Code: 121, Element: y, Bits: 16
+Code: 122, Element: z, Bits: 16
+Code: 65536, Element: xy, Bits: 17
+Code: 65538, Element: zx, Bits: 17
+Code: 65537, Element: yz, Bits: 17
+
+--- LZW ---
+Encoded (codes): [120, 121, 122, 65536, 65538, 65537]
+Size (bits): 99
+Compression ratio: 1.45
+
+=== SEQUENCE 6 ===
+Sequence: 00001111
+Entropy: 0.3715
+Original size (bits): 128
+
+--- RLE ---
+Encoded: 4041
+Decoded: 00001111
+Size (bits): 64
+Compression ratio: 2.0
+Code: 48, Element: 0, Bits: 16
+Code: 65536, Element: 00, Bits: 17
+Code: 48, Element: 0, Bits: 16
+Code: 49, Element: 1, Bits: 16
+Code: 65539, Element: 11, Bits: 17
+Code: 49, Element: 1, Bits: 16
+
+--- LZW ---
+Encoded (codes): [48, 65536, 48, 49, 65539, 49]
+Size (bits): 98
+Compression ratio: 1.31
+
+=== SEQUENCE 7 ===
+Sequence: abcabcabc
+Entropy: 0.4553
+Original size (bits): 144
+
+--- RLE ---
+Encoded: 1a1b1c1a1b1c1a1b1c
+Decoded: abcabcabc
+Size (bits): 288
+Compression ratio: -
+Code: 97, Element: a, Bits: 16
+Code: 98, Element: b, Bits: 16
+Code: 99, Element: c, Bits: 16
+Code: 65536, Element: ab, Bits: 17
+Code: 65538, Element: ca, Bits: 17
+Code: 65537, Element: bc, Bits: 17
+
+--- LZW ---
+Encoded (codes): [97, 98, 99, 65536, 65538, 65537]
+Size (bits): 99
+Compression ratio: 1.45
+
+=== SEQUENCE 8 ===
+Sequence: zzzzzzzzzz
+Entropy: 0.3322
+Original size (bits): 160
+
+--- RLE ---
+Encoded: 10z
+Decoded: zzzzzzzzzz
+Size (bits): 48
+Compression ratio: 3.33
+Code: 122, Element: z, Bits: 16
+Code: 65536, Element: zz, Bits: 17
+Code: 65537, Element: zzz, Bits: 17
+Code: 65538, Element: zzzz, Bits: 17
+
+--- LZW ---
+Encoded (codes): [122, 65536, 65537, 65538]
+Size (bits): 67
+Compression ratio: 2.39

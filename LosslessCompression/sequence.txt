@@ -1,0 +1,10 @@
+[
+"0101010101",
+"1110001110",
+"ababababab",
+"aaaaabbbbb",
+"xyzxyzxyz",
+"00001111",
+"abcabcabc",
+"zzzzzzzzzz"
+]
